@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garg Dental Clinic | Chandigarh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2a0a0f;
+    --teal: #8b1a2a;
+    --teal-light: #b02235;
+    --gold: #d4a843;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light-gray: #f5f0ea;
+    --border: #e8ddd0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(42,10,15,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo .tooth-icon {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-light) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2a0a0f 0%, #4a1020 50%, #5c1828 100%);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(139,26,42,0.22) 0%, transparent 60%);
+  }
+  .hero-bg-circle {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+  }
+  .hero-bg-circle::before {
+    content: '';
+    position: absolute; inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.08);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.3);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h2 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+    cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.25);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600;
+    color: var(--gold);
+  }
+  .stat-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 52px;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--teal);
+    transition: height 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); border-color: transparent; }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(26,122,110,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .service-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; font-weight: 300; }
+
+  /* ── WHY US ── */
+  .why-us {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .why-us-left {
+    padding: 90px 5% 90px 5%;
+    background: var(--navy);
+  }
+  .why-us-left .section-title { color: var(--white); }
+  .why-us-left .section-sub { color: rgba(255,255,255,0.55); }
+  .why-list { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .why-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .why-check {
+    width: 28px; height: 28px;
+    background: rgba(139,26,42,0.3);
+    border: 1px solid var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+    color: var(--teal-light); font-size: 13px;
+  }
+  .why-text h4 { color: var(--white); font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+  .why-text p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.5; font-weight: 300; }
+  .why-us-right {
+    background: linear-gradient(135deg, #8b1a2a 0%, #4a0e18 100%);
+    padding: 90px 5%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hours-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--white); font-size: 1.8rem; font-weight: 400;
+    margin-bottom: 30px;
+  }
+  .hours-grid { display: flex; flex-direction: column; gap: 10px; }
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+  }
+  .hours-row span:first-child { font-weight: 500; }
+  .hours-row span:last-child { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .contact-block {
+    margin-top: 36px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .contact-block p { color: rgba(255,255,255,0.6); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .contact-block a {
+    color: var(--white); font-size: 1.25rem; font-weight: 500;
+    text-decoration: none; display: block;
+  }
+  .contact-block a:hover { color: var(--gold); }
+  .contact-block .addr { color: rgba(255,255,255,0.7); font-size: 0.88rem; line-height: 1.5; margin-top: 6px; }
+
+  /* ── APPOINTMENT ── */
+  #appointment { background: var(--cream); }
+  .appt-wrapper {
+    max-width: 860px; margin: 0 auto;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.07);
+    overflow: hidden;
+    margin-top: 50px;
+  }
+  .appt-header {
+    background: linear-gradient(135deg, #2a0a0f 0%, #4a1020 100%);
+    padding: 36px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .appt-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400;
+    color: var(--white);
+  }
+  .appt-header p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 4px; }
+  .appt-steps {
+    display: flex; gap: 8px;
+  }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: background 0.3s;
+  }
+  .step-dot.active { background: var(--gold); }
+  .appt-body { padding: 48px; }
+
+  /* Form steps */
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--teal); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .service-options {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 4px;
+  }
+  .service-option {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .service-option:hover { border-color: var(--teal); background: rgba(26,122,110,0.03); }
+  .service-option.selected { border-color: var(--teal); background: rgba(26,122,110,0.07); }
+  .service-option input { display: none; }
+  .service-option .svc-icon { font-size: 22px; }
+  .service-option .svc-name { font-size: 0.9rem; font-weight: 500; color: var(--navy); }
+
+  .time-slots {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-top: 4px;
+  }
+  .time-slot {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .time-slot:hover { border-color: var(--teal); color: var(--teal); }
+  .time-slot.selected { border-color: var(--teal); background: var(--teal); color: var(--white); }
+  .time-slot.unavailable { opacity: 0.35; cursor: not-allowed; pointer-events: none; text-decoration: line-through; }
+
+  .form-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 36px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-back {
+    background: transparent; border: 1.5px solid var(--border);
+    color: var(--gray); padding: 12px 28px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-next {
+    background: var(--teal); color: var(--white);
+    padding: 12px 36px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    font-weight: 500; cursor: pointer; border: none;
+    transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+  }
+  .btn-next:hover { background: var(--teal-light); }
+
+  /* Step progress */
+  .step-indicator {
+    display: flex; gap: 0; margin-bottom: 36px;
+  }
+  .step-ind {
+    flex: 1; padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.82rem; color: var(--gray);
+    font-weight: 400;
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-ind.done { border-color: var(--teal); color: var(--teal); }
+  .step-ind.current { border-color: var(--navy); color: var(--navy); font-weight: 500; }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--border); color: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; flex-shrink: 0;
+  }
+  .step-ind.done .step-num { background: var(--teal); color: white; }
+  .step-ind.current .step-num { background: var(--navy); color: white; }
+
+  /* Success */
+  .success-screen {
+    text-align: center; padding: 20px 0 10px;
+  }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: rgba(26,122,110,0.1);
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin: 0 auto 24px;
+  }
+  .success-screen h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--navy); margin-bottom: 12px;
+  }
+  .success-screen p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; }
+  .booking-ref {
+    background: var(--cream); border-radius: 10px;
+    padding: 20px; margin: 24px auto; max-width: 320px;
+    border: 1px solid var(--border);
+  }
+  .booking-ref p { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+  .booking-ref strong { font-size: 1.2rem; color: var(--navy); font-family: 'Cormorant Garamond', serif; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .testi-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px;
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-card p { color: var(--navy); font-size: 0.95rem; line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #8b1a2a 0%, #2a0a0f 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600; font-size: 0.9rem;
+  }
+  .testi-name { font-weight: 500; font-size: 0.9rem; }
+  .testi-date { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── MAP / CONTACT ── */
+  .contact-section { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 52px; align-items: start; }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; margin-bottom: 28px; font-weight: 400;
+  }
+  .info-item {
+    display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;
+  }
+  .info-icon {
+    width: 44px; height: 44px;
+    background: rgba(26,122,110,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .info-item h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); margin-bottom: 4px; }
+  .info-item p, .info-item a { color: var(--navy); font-size: 0.95rem; line-height: 1.6; text-decoration: none; }
+  .info-item a:hover { color: var(--teal); }
+  .map-container {
+    background: var(--light-gray);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 360px;
+    border: 1px solid var(--border);
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a0508;
+    color: rgba(255,255,255,0.6);
+    padding: 40px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer p { font-size: 0.85rem; }
+  footer a { color: var(--gold); text-decoration: none; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .why-us { grid-template-columns: 1fr; }
+    .why-us-left, .why-us-right { padding: 60px 5%; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .service-options { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .appt-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .appt-body { padding: 28px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="tooth-icon">🦷</div>
+    <h1>Garg <span>Dental</span></h1>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#appointment" class="nav-cta">Book Appointment</a></li>
+  </ul>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Trusted Dental Care · Chandigarh</div>
+    <h2>Your Smile is Our <em>Greatest</em> Commitment</h2>
+    <p>Garg Dental Clinic offers comprehensive dental care with advanced techniques and compassionate service. From routine check-ups to complete smile makeovers — we're here for you.</p>
+    <div class="hero-actions">
+      <a href="#appointment" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:09041137160" class="btn-outline">📞 090411 37160</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">Happy Patients</div>
+      </div>
+      <div>
+        <div class="stat-num">7</div>
+        <div class="stat-label">Days a Week</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <div class="section-title">Comprehensive Dental Services</div>
+  <p class="section-sub">From preventive care to cosmetic procedures, our clinic provides everything your smile needs.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🦷</div>
+      <h3>General Dentistry</h3>
+      <p>Routine cleanings, fillings, and check-ups to maintain your oral health and catch issues early.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Teeth Whitening</h3>
+      <p>Professional whitening treatments for a brighter, more confident smile — safely and effectively.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦴</div>
+      <h3>Dental Implants</h3>
+      <p>Permanent, natural-looking replacements for missing teeth that restore full function and aesthetics.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Root Canal Treatment</h3>
+      <p>Pain-free root canal therapy to save your natural tooth and eliminate infection effectively.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">😁</div>
+      <h3>Orthodontics</h3>
+      <p>Braces and aligners for children and adults to straighten teeth and improve your bite.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👑</div>
+      <h3>Crowns & Bridges</h3>
+      <p>Custom crowns and bridges crafted to restore damaged teeth and fill gaps seamlessly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US + HOURS -->
+<div class="why-us" id="about">
+  <div class="why-us-left">
+    <div class="section-tag" style="color:var(--gold)">Why Choose Us</div>
+    <div class="section-title" style="color:white">Care You Can <em style="font-style:italic;color:var(--gold)">Trust</em></div>
+    <p class="section-sub">We combine years of clinical expertise with a gentle, patient-first approach.</p>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <h4>Experienced Dentists</h4>
+          <p>Our team brings over 15 years of combined dental expertise across all specialties.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <h4>Modern Equipment</h4>
+          <p>Advanced digital X-rays, sterilization protocols, and modern treatment technology.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <h4>Painless Procedures</h4>
+          <p>We prioritize your comfort with gentle techniques and effective anesthesia options.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <h4>Affordable Care</h4>
+          <p>Transparent pricing with no hidden charges. Quality dental care for every budget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="why-us-right">
+    <div class="hours-title">Clinic Hours</div>
+    <div class="hours-grid">
+      <div class="hours-row"><span>Monday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Tuesday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Wednesday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Thursday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Friday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</span></div>
+    </div>
+    <div class="contact-block">
+      <p>Call Us</p>
+      <a href="tel:09041137160">📞 090411 37160</a>
+      <p class="addr" style="margin-top:12px">📍 HNO 358, Sector 35A, Chandigarh – 160036</p>
+    </div>
+  </div>
+</div>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div style="text-align:center">
+    <div class="section-tag">Easy Booking</div>
+    <div class="section-title">Book an Appointment</div>
+    <p class="section-sub" style="margin:0 auto">Schedule your visit in just a few steps. We'll confirm within 2 hours.</p>
+  </div>
+
+  <div class="appt-wrapper">
+    <div class="appt-header">
+      <div>
+        <h3>Appointment Request</h3>
+        <p>Fill in the details below — it takes less than 2 minutes</p>
+      </div>
+      <div class="appt-steps">
+        <div class="step-dot active" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+      </div>
+    </div>
+    <div class="appt-body">
+      <!-- Step Indicators -->
+      <div class="step-indicator">
+        <div class="step-ind current" id="si-1"><div class="step-num">1</div> Service</div>
+        <div class="step-ind" id="si-2"><div class="step-num">2</div> Date &amp; Time</div>
+        <div class="step-ind" id="si-3"><div class="step-num">3</div> Your Details</div>
+      </div>
+
+      <!-- Step 1: Service -->
+      <div class="form-step active" id="step-1">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:20px">Select a Service</h4>
+        <div class="service-options" id="service-options">
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="General Check-up">
+            <span class="svc-icon">🦷</span>
+            <span class="svc-name">General Check-up</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Teeth Whitening">
+            <span class="svc-icon">✨</span>
+            <span class="svc-name">Teeth Whitening</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Dental Implant">
+            <span class="svc-icon">🦴</span>
+            <span class="svc-name">Dental Implant</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Root Canal">
+            <span class="svc-icon">🔬</span>
+            <span class="svc-name">Root Canal</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Orthodontics">
+            <span class="svc-icon">😁</span>
+            <span class="svc-name">Orthodontics</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Crown / Bridge">
+            <span class="svc-icon">👑</span>
+            <span class="svc-name">Crown / Bridge</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Tooth Extraction">
+            <span class="svc-icon">🩺</span>
+            <span class="svc-name">Tooth Extraction</span>
+          </label>
+          <label class="service-option" onclick="selectService(this)">
+            <input type="radio" name="service" value="Other / Consultation">
+            <span class="svc-icon">💬</span>
+            <span class="svc-name">Other / Consultation</span>
+          </label>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button class="btn-next" onclick="goStep(2)">Next: Pick a Date →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Date & Time -->
+      <div class="form-step" id="step-2">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:20px">Choose Date &amp; Time</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="appt-date" min="" onchange="updateSlots()">
+          </div>
+          <div class="form-group">
+            <label>Session</label>
+            <select id="appt-session" onchange="updateSlots()">
+              <option value="">Select session</option>
+              <option value="morning">Morning (10 AM – 2 PM)</option>
+              <option value="evening">Evening (4 PM – 7 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:20px">
+          <label>Available Time Slots</label>
+          <div class="time-slots" id="time-slots">
+            <div style="color:var(--gray);font-size:0.88rem;grid-column:1/-1;padding:10px 0">
+              Please select a date and session above to see available slots.
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" onclick="goStep(3)">Next: Your Details →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Patient Details -->
+      <div class="form-step" id="step-3">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:20px">Your Information</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="p-name" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="p-phone" placeholder="10-digit mobile number">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="p-email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="p-age" placeholder="Your age" min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label>First Visit?</label>
+            <select id="p-visit">
+              <option value="new">Yes, new patient</option>
+              <option value="existing">No, returning patient</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select id="p-source">
+              <option value="">Select</option>
+              <option>Google Search</option>
+              <option>Friend / Family</option>
+              <option>Social Media</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Additional Notes</label>
+            <textarea id="p-notes" placeholder="Any specific concerns, allergies, or requests..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-next" onclick="submitForm()" style="background:var(--navy)">✓ Confirm Appointment</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="form-step" id="step-success">
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <h3>Appointment Requested!</h3>
+          <p>Thank you! Your appointment request has been received.<br>We'll confirm your booking within 2 hours via phone or WhatsApp.</p>
+          <div class="booking-ref">
+            <p>Booking Reference</p>
+            <strong id="booking-ref-num">GDC-0000</strong>
+          </div>
+          <p id="booking-summary" style="color:var(--navy);font-size:0.9rem;font-weight:500"></p>
+          <br>
+          <p style="font-size:0.85rem">For urgent queries, call us at <a href="tel:09041137160" style="color:var(--teal);font-weight:600">090411 37160</a></p>
+          <br>
+          <button class="btn-next" onclick="resetForm()" style="margin:0 auto">Book Another →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">Patient Reviews</div>
+  <div class="section-title">What Our Patients Say</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excellent clinic with very professional staff. Dr. Garg is thorough and gentle. My root canal was completely pain-free. Highly recommend to everyone in Chandigarh!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RS</div>
+        <div>
+          <div class="testi-name">Rajesh Sharma</div>
+          <div class="testi-date">2 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"I've been visiting Garg Dental for 3 years now. The clinic is always clean, staff is friendly, and appointments are on time. Best dental clinic in Sector 35!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PK</div>
+        <div>
+          <div class="testi-name">Priya Kaur</div>
+          <div class="testi-date">1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Got my dental implant done here. The result is amazing — looks completely natural. The doctor explained everything clearly and made me feel at ease. Very satisfied!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-name">Amit Mehta</div>
+          <div class="testi-date">3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">Find Us</div>
+  <div class="section-title">Visit Our Clinic</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>HNO 358, Sector 35A,<br>Chandigarh – 160036</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:09041137160">090411 37160</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Monday to Sunday<br>10:00 AM – 2:00 PM &amp; 4:00 – 7:00 PM</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🚗</div>
+        <div>
+          <h4>Getting Here</h4>
+          <p>Easily accessible from Sector 34 and Sector 36. Parking available outside the clinic.</p>
+        </div>
+      </div>
+      <a href="#appointment" class="btn-primary" style="margin-top:8px">Book Appointment →</a>
+    </div>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.2!2d76.7794!3d30.7246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed1a0000001%3A0x0!2sSector%2035A%2C%20Chandigarh!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p>© 2025 <strong style="color:white">Garg Dental Clinic</strong> · HNO 358, Sector 35A, Chandigarh</p>
+    <p style="margin-top:4px">Designed with ❤️ for better smiles</p>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#appointment">Book</a>
+    <a href="tel:09041137160">Call Us</a>
+  </div>
+</footer>
+
+<script>
+  // Set min date for appointment
+  const dateInput = document.getElementById('appt-date');
+  const today = new Date();
+  dateInput.min = today.toISOString().split('T')[0];
+
+  let selectedService = '';
+  let selectedTime = '';
+  let currentStep = 1;
+
+  function selectService(el) {
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = el.querySelector('input').value;
+  }
+
+  function updateSlots() {
+    const date = document.getElementById('appt-date').value;
+    const session = document.getElementById('appt-session').value;
+    const container = document.getElementById('time-slots');
+    container.innerHTML = '';
+    selectedTime = '';
+
+    if (!date || !session) {
+      container.innerHTML = '<div style="color:var(--gray);font-size:0.88rem;grid-column:1/-1;padding:10px 0">Please select a date and session to see slots.</div>';
+      return;
+    }
+
+    const morningSlots = ['10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','1:00 PM','1:30 PM'];
+    const eveningSlots = ['4:00 PM','4:30 PM','5:00 PM','5:30 PM','6:00 PM','6:30 PM'];
+    const slots = session === 'morning' ? morningSlots : eveningSlots;
+
+    // Random unavailability simulation
+    const seed = new Date(date).getDate();
+    slots.forEach((slot, i) => {
+      const div = document.createElement('div');
+      div.className = 'time-slot' + ((i + seed) % 5 === 0 ? ' unavailable' : '');
+      div.textContent = slot;
+      if (!div.classList.contains('unavailable')) {
+        div.onclick = () => {
+          document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+          div.classList.add('selected');
+          selectedTime = slot;
+        };
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function goStep(n) {
+    if (n === 2 && !selectedService) {
+      alert('Please select a service to continue.'); return;
+    }
+    if (n === 3) {
+      const date = document.getElementById('appt-date').value;
+      const session = document.getElementById('appt-session').value;
+      if (!date || !session) { alert('Please select a date and session.'); return; }
+      if (!selectedTime) { alert('Please select a time slot.'); return; }
+    }
+
+    document.getElementById('step-' + currentStep).classList.remove('active');
+    document.getElementById('step-' + n).classList.add('active');
+
+    // Update indicators
+    for (let i = 1; i <= 3; i++) {
+      const si = document.getElementById('si-' + i);
+      const dot = document.getElementById('dot-' + i);
+      si.className = 'step-ind' + (i < n ? ' done' : i === n ? ' current' : '');
+      if (dot) dot.className = 'step-dot' + (i <= n ? ' active' : '');
+    }
+    currentStep = n;
+  }
+
+  function submitForm() {
+    const name = document.getElementById('p-name').value.trim();
+    const phone = document.getElementById('p-phone').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+
+    // Generate ref
+    const ref = 'GDC-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('booking-ref-num').textContent = ref;
+
+    const date = document.getElementById('appt-date').value;
+    const d = new Date(date);
+    const dateStr = d.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('booking-summary').textContent =
+      `${name} · ${selectedService} · ${dateStr} at ${selectedTime}`;
+
+    document.getElementById('step-3').classList.remove('active');
+    document.getElementById('step-success').classList.add('active');
+    document.querySelectorAll('.step-dot').forEach(d => d.classList.add('active'));
+  }
+
+  function resetForm() {
+    document.getElementById('step-success').classList.remove('active');
+    currentStep = 1;
+    selectedService = ''; selectedTime = '';
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    document.getElementById('appt-date').value = '';
+    document.getElementById('appt-session').value = '';
+    document.getElementById('time-slots').innerHTML = '<div style="color:var(--gray);font-size:0.88rem;grid-column:1/-1;padding:10px 0">Please select a date and session above to see available slots.</div>';
+    document.getElementById('p-name').value = '';
+    document.getElementById('p-phone').value = '';
+    document.getElementById('p-email').value = '';
+    document.getElementById('p-age').value = '';
+
+    document.getElementById('step-1').classList.add('active');
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('si-' + i).className = 'step-ind' + (i === 1 ? ' current' : '');
+      const dot = document.getElementById('dot-' + i);
+      if (dot) dot.className = 'step-dot' + (i === 1 ? ' active' : '');
+    }
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
